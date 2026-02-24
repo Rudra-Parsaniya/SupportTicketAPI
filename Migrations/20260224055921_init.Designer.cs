@@ -13,7 +13,7 @@ namespace SupportTicketAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20260224055921_init")]
-    partial class init
+    partial class Init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

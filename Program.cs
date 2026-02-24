@@ -46,7 +46,7 @@ builder.Services.AddSwaggerGen(c =>
     {
         Title = "Support Ticket Management API",
         Version = "1.0.0",
-        Description = "Support Ticket Management — Student Project Assignment"
+        Description = "Support Ticket Management ï¿½ Student Project Assignment"
     });
 
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -77,11 +77,18 @@ builder.Services.AddSwaggerGen(c =>
 
 var app = builder.Build();
 
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await SeedData.InitializeAsync(dbContext);
+}
+
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "Support Ticket Management API v1.0.0");
-    c.RoutePrefix = "docs"; 
+    c.RoutePrefix = string.Empty;
 });
 
 app.UseAuthentication();
